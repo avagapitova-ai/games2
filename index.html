@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор идей для контента</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <div class="badge">✦ Мини-продукт</div>
+      <h1>Генератор идей<br><span>для контента</span></h1>
+      <p class="subtitle">Укажите нишу — и получите персональную идею для поста, Reels, сторис или рубрики.</p>
+    </header>
+
+    <section class="niche-field" aria-label="Ваша ниша">
+      <label class="section-label" for="nicheInput">Ваша ниша</label>
+      <div class="niche-input-wrap">
+        <span class="niche-icon" aria-hidden="true">🏷️</span>
+        <input
+          type="text"
+          id="nicheInput"
+          class="niche-input"
+          placeholder="Например: фитнес, SMM, психология, недвижимость…"
+          maxlength="60"
+          autocomplete="off"
+        >
+      </div>
+      <p class="niche-hint">Идеи адаптируются под вашу сферу. Поле можно оставить пустым.</p>
+    </section>
+
+    <section class="categories" aria-label="Категории контента">
+      <p class="section-label">Выберите категорию</p>
+      <div class="category-grid" role="group">
+        <button class="category-btn active" data-category="all" type="button">
+          <span class="category-icon">🎯</span>
+          <span class="category-name">Всё сразу</span>
+        </button>
+        <button class="category-btn" data-category="post" type="button">
+          <span class="category-icon">📝</span>
+          <span class="category-name">Пост</span>
+        </button>
+        <button class="category-btn" data-category="reels" type="button">
+          <span class="category-icon">🎬</span>
+          <span class="category-name">Reels</span>
+        </button>
+        <button class="category-btn" data-category="stories" type="button">
+          <span class="category-icon">📱</span>
+          <span class="category-name">Сторис</span>
+        </button>
+        <button class="category-btn" data-category="rubric" type="button">
+          <span class="category-icon">📂</span>
+          <span class="category-name">Рубрика</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="generator">
+      <button class="generate-btn" id="generateBtn" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        <span class="btn-text">Сгенерировать идею</span>
+        <span class="btn-icon" aria-hidden="true">✨</span>
+      </button>
+
+      <div class="result-wrapper" id="resultWrapper" hidden>
+        <article class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-header">
+            <span class="result-type" id="resultType">Пост</span>
+            <span class="result-tag" id="resultTag">Лайфхак</span>
+            <span class="result-niche" id="resultNiche" hidden></span>
+          </div>
+          <h2 class="result-title" id="resultTitle">Заголовок идеи</h2>
+          <p class="result-description" id="resultDescription">Описание идеи появится здесь.</p>
+          <div class="result-hook" id="resultHook">
+            <span class="hook-label">Хук для начала</span>
+            <p id="hookText">«Вы знали, что…»</p>
+          </div>
+        </article>
+
+        <div class="result-actions">
+          <button class="action-btn secondary" id="regenerateBtn" type="button">
+            <span aria-hidden="true">🔄</span> Ещё идея
+          </button>
+          <button class="action-btn primary" id="copyBtn" type="button">
+            <span aria-hidden="true">📋</span> Копировать
+          </button>
+        </div>
+        <p class="copy-toast" id="copyToast" role="status" hidden>Скопировано в буфер обмена!</p>
+      </div>
+
+      <div class="placeholder" id="placeholder">
+        <div class="placeholder-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p>Укажите нишу, выберите категорию и нажмите кнопку — идея появится с анимацией</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Используйте на своём сайте или в проекте клиента — просто подключите файлы.</p>
+    </footer>
+  </main>
+
+  <script src="js/ideas.js"></script>
+  <script src="js/personalize.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
